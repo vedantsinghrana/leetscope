@@ -1,0 +1,716 @@
+[
+  {
+    "topic_name": "arrays",
+    "difficulty": "easy",
+    "title": "Two Sum",
+    "problem_ref": "two-sum"
+  },
+  {
+    "topic_name": "arrays",
+    "difficulty": "easy",
+    "title": "Best Time to Buy and Sell Stock",
+    "problem_ref": "best-time-to-buy-and-sell-stock"
+  },
+  {
+    "topic_name": "arrays",
+    "difficulty": "medium",
+    "title": "Product of Array Except Self",
+    "problem_ref": "product-of-array-except-self"
+  },
+  {
+    "topic_name": "arrays",
+    "difficulty": "medium",
+    "title": "3Sum",
+    "problem_ref": "3sum"
+  },
+  {
+    "topic_name": "arrays",
+    "difficulty": "hard",
+    "title": "Trapping Rain Water",
+    "problem_ref": "trapping-rain-water"
+  },
+  {
+    "topic_name": "arrays",
+    "difficulty": "hard",
+    "title": "First Missing Positive",
+    "problem_ref": "first-missing-positive"
+  },
+  {
+    "topic_name": "strings",
+    "difficulty": "easy",
+    "title": "Valid Anagram",
+    "problem_ref": "valid-anagram"
+  },
+  {
+    "topic_name": "strings",
+    "difficulty": "easy",
+    "title": "Valid Palindrome",
+    "problem_ref": "valid-palindrome"
+  },
+  {
+    "topic_name": "strings",
+    "difficulty": "medium",
+    "title": "Longest Substring Without Repeating Characters",
+    "problem_ref": "longest-substring-without-repeating-characters"
+  },
+  {
+    "topic_name": "strings",
+    "difficulty": "medium",
+    "title": "Group Anagrams",
+    "problem_ref": "group-anagrams"
+  },
+  {
+    "topic_name": "strings",
+    "difficulty": "hard",
+    "title": "Minimum Window Substring",
+    "problem_ref": "minimum-window-substring"
+  },
+  {
+    "topic_name": "strings",
+    "difficulty": "hard",
+    "title": "Text Justification",
+    "problem_ref": "text-justification"
+  },
+  {
+    "topic_name": "hashing",
+    "difficulty": "easy",
+    "title": "Contains Duplicate",
+    "problem_ref": "contains-duplicate"
+  },
+  {
+    "topic_name": "hashing",
+    "difficulty": "easy",
+    "title": "Two Sum",
+    "problem_ref": "two-sum"
+  },
+  {
+    "topic_name": "hashing",
+    "difficulty": "medium",
+    "title": "Group Anagrams",
+    "problem_ref": "group-anagrams"
+  },
+  {
+    "topic_name": "hashing",
+    "difficulty": "medium",
+    "title": "Top K Frequent Elements",
+    "problem_ref": "top-k-frequent-elements"
+  },
+  {
+    "topic_name": "hashing",
+    "difficulty": "hard",
+    "title": "Longest Consecutive Sequence",
+    "problem_ref": "longest-consecutive-sequence"
+  },
+  {
+    "topic_name": "hashing",
+    "difficulty": "hard",
+    "title": "Substring with Concatenation of All Words",
+    "problem_ref": "substring-with-concatenation-of-all-words"
+  },
+  {
+    "topic_name": "two_pointers",
+    "difficulty": "easy",
+    "title": "Valid Palindrome",
+    "problem_ref": "valid-palindrome"
+  },
+  {
+    "topic_name": "two_pointers",
+    "difficulty": "easy",
+    "title": "Merge Sorted Array",
+    "problem_ref": "merge-sorted-array"
+  },
+  {
+    "topic_name": "two_pointers",
+    "difficulty": "medium",
+    "title": "Container With Most Water",
+    "problem_ref": "container-with-most-water"
+  },
+  {
+    "topic_name": "two_pointers",
+    "difficulty": "medium",
+    "title": "3Sum",
+    "problem_ref": "3sum"
+  },
+  {
+    "topic_name": "two_pointers",
+    "difficulty": "hard",
+    "title": "Trapping Rain Water",
+    "problem_ref": "trapping-rain-water"
+  },
+  {
+    "topic_name": "two_pointers",
+    "difficulty": "hard",
+    "title": "Minimum Window Substring",
+    "problem_ref": "minimum-window-substring"
+  },
+  {
+    "topic_name": "sliding_window",
+    "difficulty": "easy",
+    "title": "Maximum Average Subarray I",
+    "problem_ref": "maximum-average-subarray-i"
+  },
+  {
+    "topic_name": "sliding_window",
+    "difficulty": "easy",
+    "title": "Contains Duplicate II",
+    "problem_ref": "contains-duplicate-ii"
+  },
+  {
+    "topic_name": "sliding_window",
+    "difficulty": "medium",
+    "title": "Longest Substring Without Repeating Characters",
+    "problem_ref": "longest-substring-without-repeating-characters"
+  },
+  {
+    "topic_name": "sliding_window",
+    "difficulty": "medium",
+    "title": "Longest Repeating Character Replacement",
+    "problem_ref": "longest-repeating-character-replacement"
+  },
+  {
+    "topic_name": "sliding_window",
+    "difficulty": "hard",
+    "title": "Minimum Window Substring",
+    "problem_ref": "minimum-window-substring"
+  },
+  {
+    "topic_name": "sliding_window",
+    "difficulty": "hard",
+    "title": "Sliding Window Maximum",
+    "problem_ref": "sliding-window-maximum"
+  },
+  {
+    "topic_name": "stacks_queues",
+    "difficulty": "easy",
+    "title": "Valid Parentheses",
+    "problem_ref": "valid-parentheses"
+  },
+  {
+    "topic_name": "stacks_queues",
+    "difficulty": "easy",
+    "title": "Baseball Game",
+    "problem_ref": "baseball-game"
+  },
+  {
+    "topic_name": "stacks_queues",
+    "difficulty": "medium",
+    "title": "Evaluate Reverse Polish Notation",
+    "problem_ref": "evaluate-reverse-polish-notation"
+  },
+  {
+    "topic_name": "stacks_queues",
+    "difficulty": "medium",
+    "title": "Daily Temperatures",
+    "problem_ref": "daily-temperatures"
+  },
+  {
+    "topic_name": "stacks_queues",
+    "difficulty": "hard",
+    "title": "Largest Rectangle in Histogram",
+    "problem_ref": "largest-rectangle-in-histogram"
+  },
+  {
+    "topic_name": "stacks_queues",
+    "difficulty": "hard",
+    "title": "Basic Calculator",
+    "problem_ref": "basic-calculator"
+  },
+  {
+    "topic_name": "linked_lists",
+    "difficulty": "easy",
+    "title": "Reverse Linked List",
+    "problem_ref": "reverse-linked-list"
+  },
+  {
+    "topic_name": "linked_lists",
+    "difficulty": "easy",
+    "title": "Merge Two Sorted Lists",
+    "problem_ref": "merge-two-sorted-lists"
+  },
+  {
+    "topic_name": "linked_lists",
+    "difficulty": "medium",
+    "title": "Add Two Numbers",
+    "problem_ref": "add-two-numbers"
+  },
+  {
+    "topic_name": "linked_lists",
+    "difficulty": "medium",
+    "title": "Remove Nth Node From End of List",
+    "problem_ref": "remove-nth-node-from-end-of-list"
+  },
+  {
+    "topic_name": "linked_lists",
+    "difficulty": "hard",
+    "title": "Merge k Sorted Lists",
+    "problem_ref": "merge-k-sorted-lists"
+  },
+  {
+    "topic_name": "linked_lists",
+    "difficulty": "hard",
+    "title": "Reverse Nodes in k-Group",
+    "problem_ref": "reverse-nodes-in-k-group"
+  },
+  {
+    "topic_name": "trees",
+    "difficulty": "easy",
+    "title": "Maximum Depth of Binary Tree",
+    "problem_ref": "maximum-depth-of-binary-tree"
+  },
+  {
+    "topic_name": "trees",
+    "difficulty": "easy",
+    "title": "Invert Binary Tree",
+    "problem_ref": "invert-binary-tree"
+  },
+  {
+    "topic_name": "trees",
+    "difficulty": "medium",
+    "title": "Binary Tree Level Order Traversal",
+    "problem_ref": "binary-tree-level-order-traversal"
+  },
+  {
+    "topic_name": "trees",
+    "difficulty": "medium",
+    "title": "Validate Binary Search Tree",
+    "problem_ref": "validate-binary-search-tree"
+  },
+  {
+    "topic_name": "trees",
+    "difficulty": "hard",
+    "title": "Binary Tree Maximum Path Sum",
+    "problem_ref": "binary-tree-maximum-path-sum"
+  },
+  {
+    "topic_name": "trees",
+    "difficulty": "hard",
+    "title": "Serialize and Deserialize Binary Tree",
+    "problem_ref": "serialize-and-deserialize-binary-tree"
+  },
+  {
+    "topic_name": "graphs",
+    "difficulty": "easy",
+    "title": "Flood Fill",
+    "problem_ref": "flood-fill"
+  },
+  {
+    "topic_name": "graphs",
+    "difficulty": "easy",
+    "title": "Find Center of Star Graph",
+    "problem_ref": "find-center-of-star-graph"
+  },
+  {
+    "topic_name": "graphs",
+    "difficulty": "medium",
+    "title": "Number of Islands",
+    "problem_ref": "number-of-islands"
+  },
+  {
+    "topic_name": "graphs",
+    "difficulty": "medium",
+    "title": "Course Schedule",
+    "problem_ref": "course-schedule"
+  },
+  {
+    "topic_name": "graphs",
+    "difficulty": "hard",
+    "title": "Word Ladder",
+    "problem_ref": "word-ladder"
+  },
+  {
+    "topic_name": "graphs",
+    "difficulty": "hard",
+    "title": "Alien Dictionary",
+    "problem_ref": "alien-dictionary"
+  },
+  {
+    "topic_name": "heaps",
+    "difficulty": "easy",
+    "title": "Last Stone Weight",
+    "problem_ref": "last-stone-weight"
+  },
+  {
+    "topic_name": "heaps",
+    "difficulty": "easy",
+    "title": "Kth Largest Element in a Stream",
+    "problem_ref": "kth-largest-element-in-a-stream"
+  },
+  {
+    "topic_name": "heaps",
+    "difficulty": "medium",
+    "title": "Kth Largest Element in an Array",
+    "problem_ref": "kth-largest-element-in-an-array"
+  },
+  {
+    "topic_name": "heaps",
+    "difficulty": "medium",
+    "title": "Top K Frequent Elements",
+    "problem_ref": "top-k-frequent-elements"
+  },
+  {
+    "topic_name": "heaps",
+    "difficulty": "hard",
+    "title": "Find Median from Data Stream",
+    "problem_ref": "find-median-from-data-stream"
+  },
+  {
+    "topic_name": "heaps",
+    "difficulty": "hard",
+    "title": "Merge k Sorted Lists",
+    "problem_ref": "merge-k-sorted-lists"
+  },
+  {
+    "topic_name": "greedy",
+    "difficulty": "easy",
+    "title": "Best Time to Buy and Sell Stock",
+    "problem_ref": "best-time-to-buy-and-sell-stock"
+  },
+  {
+    "topic_name": "greedy",
+    "difficulty": "easy",
+    "title": "Assign Cookies",
+    "problem_ref": "assign-cookies"
+  },
+  {
+    "topic_name": "greedy",
+    "difficulty": "medium",
+    "title": "Jump Game",
+    "problem_ref": "jump-game"
+  },
+  {
+    "topic_name": "greedy",
+    "difficulty": "medium",
+    "title": "Gas Station",
+    "problem_ref": "gas-station"
+  },
+  {
+    "topic_name": "greedy",
+    "difficulty": "hard",
+    "title": "Candy",
+    "problem_ref": "candy"
+  },
+  {
+    "topic_name": "greedy",
+    "difficulty": "hard",
+    "title": "Jump Game II",
+    "problem_ref": "jump-game-ii"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "easy",
+    "title": "Letter Case Permutation",
+    "problem_ref": "letter-case-permutation"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "easy",
+    "title": "Binary Watch",
+    "problem_ref": "binary-watch"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "medium",
+    "title": "Subsets",
+    "problem_ref": "subsets"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "medium",
+    "title": "Permutations",
+    "problem_ref": "permutations"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "medium",
+    "title": "Combination Sum",
+    "problem_ref": "combination-sum"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "hard",
+    "title": "N-Queens",
+    "problem_ref": "n-queens"
+  },
+  {
+    "topic_name": "backtracking",
+    "difficulty": "hard",
+    "title": "Word Search II",
+    "problem_ref": "word-search-ii"
+  },
+  {
+    "topic_name": "dynamic_programming",
+    "difficulty": "easy",
+    "title": "Climbing Stairs",
+    "problem_ref": "climbing-stairs"
+  },
+  {
+    "topic_name": "dynamic_programming",
+    "difficulty": "easy",
+    "title": "House Robber",
+    "problem_ref": "house-robber"
+  },
+  {
+    "topic_name": "dynamic_programming",
+    "difficulty": "medium",
+    "title": "Coin Change",
+    "problem_ref": "coin-change"
+  },
+  {
+    "topic_name": "dynamic_programming",
+    "difficulty": "medium",
+    "title": "Longest Increasing Subsequence",
+    "problem_ref": "longest-increasing-subsequence"
+  },
+  {
+    "topic_name": "dynamic_programming",
+    "difficulty": "hard",
+    "title": "Edit Distance",
+    "problem_ref": "edit-distance"
+  },
+  {
+    "topic_name": "dynamic_programming",
+    "difficulty": "hard",
+    "title": "Regular Expression Matching",
+    "problem_ref": "regular-expression-matching"
+  },
+  {
+    "topic_name": "binary_search",
+    "difficulty": "easy",
+    "title": "Binary Search",
+    "problem_ref": "binary-search"
+  },
+  {
+    "topic_name": "binary_search",
+    "difficulty": "easy",
+    "title": "Search Insert Position",
+    "problem_ref": "search-insert-position"
+  },
+  {
+    "topic_name": "binary_search",
+    "difficulty": "medium",
+    "title": "Search in Rotated Sorted Array",
+    "problem_ref": "search-in-rotated-sorted-array"
+  },
+  {
+    "topic_name": "binary_search",
+    "difficulty": "medium",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "problem_ref": "find-minimum-in-rotated-sorted-array"
+  },
+  {
+    "topic_name": "binary_search",
+    "difficulty": "hard",
+    "title": "Median of Two Sorted Arrays",
+    "problem_ref": "median-of-two-sorted-arrays"
+  },
+  {
+    "topic_name": "binary_search",
+    "difficulty": "hard",
+    "title": "Split Array Largest Sum",
+    "problem_ref": "split-array-largest-sum"
+  },
+  {
+    "topic_name": "bit_manipulation",
+    "difficulty": "easy",
+    "title": "Single Number",
+    "problem_ref": "single-number"
+  },
+  {
+    "topic_name": "bit_manipulation",
+    "difficulty": "easy",
+    "title": "Number of 1 Bits",
+    "problem_ref": "number-of-1-bits"
+  },
+  {
+    "topic_name": "bit_manipulation",
+    "difficulty": "medium",
+    "title": "Sum of Two Integers",
+    "problem_ref": "sum-of-two-integers"
+  },
+  {
+    "topic_name": "bit_manipulation",
+    "difficulty": "medium",
+    "title": "Counting Bits",
+    "problem_ref": "counting-bits"
+  },
+  {
+    "topic_name": "bit_manipulation",
+    "difficulty": "hard",
+    "title": "Maximum XOR of Two Numbers in an Array",
+    "problem_ref": "maximum-xor-of-two-numbers-in-an-array"
+  },
+  {
+    "topic_name": "bit_manipulation",
+    "difficulty": "hard",
+    "title": "Minimum Number of Flips to Convert Binary Matrix",
+    "problem_ref": "minimum-number-of-flips-to-convert-binary-matrix"
+  },
+  {
+    "topic_name": "intervals",
+    "difficulty": "easy",
+    "title": "Meeting Rooms",
+    "problem_ref": "meeting-rooms"
+  },
+  {
+    "topic_name": "intervals",
+    "difficulty": "easy",
+    "title": "Summary Ranges",
+    "problem_ref": "summary-ranges"
+  },
+  {
+    "topic_name": "intervals",
+    "difficulty": "medium",
+    "title": "Merge Intervals",
+    "problem_ref": "merge-intervals"
+  },
+  {
+    "topic_name": "intervals",
+    "difficulty": "medium",
+    "title": "Insert Interval",
+    "problem_ref": "insert-interval"
+  },
+  {
+    "topic_name": "intervals",
+    "difficulty": "hard",
+    "title": "The Skyline Problem",
+    "problem_ref": "the-skyline-problem"
+  },
+  {
+    "topic_name": "intervals",
+    "difficulty": "hard",
+    "title": "Employee Free Time",
+    "problem_ref": "employee-free-time"
+  },
+  {
+    "topic_name": "tries",
+    "difficulty": "easy",
+    "title": "Implement Trie Basic Operations",
+    "problem_ref": "implement-trie-basic-operations"
+  },
+  {
+    "topic_name": "tries",
+    "difficulty": "medium",
+    "title": "Implement Trie (Prefix Tree)",
+    "problem_ref": "implement-trie-prefix-tree"
+  },
+  {
+    "topic_name": "tries",
+    "difficulty": "medium",
+    "title": "Design Add and Search Words Data Structure",
+    "problem_ref": "design-add-and-search-words-data-structure"
+  },
+  {
+    "topic_name": "tries",
+    "difficulty": "hard",
+    "title": "Word Search II",
+    "problem_ref": "word-search-ii"
+  },
+  {
+    "topic_name": "tries",
+    "difficulty": "hard",
+    "title": "Palindrome Pairs",
+    "problem_ref": "palindrome-pairs"
+  },
+  {
+    "topic_name": "union_find",
+    "difficulty": "easy",
+    "title": "Find if Path Exists in Graph",
+    "problem_ref": "find-if-path-exists-in-graph"
+  },
+  {
+    "topic_name": "union_find",
+    "difficulty": "medium",
+    "title": "Number of Provinces",
+    "problem_ref": "number-of-provinces"
+  },
+  {
+    "topic_name": "union_find",
+    "difficulty": "medium",
+    "title": "Redundant Connection",
+    "problem_ref": "redundant-connection"
+  },
+  {
+    "topic_name": "union_find",
+    "difficulty": "hard",
+    "title": "Accounts Merge",
+    "problem_ref": "accounts-merge"
+  },
+  {
+    "topic_name": "union_find",
+    "difficulty": "hard",
+    "title": "Swim in Rising Water",
+    "problem_ref": "swim-in-rising-water"
+  },
+  {
+    "topic_name": "math",
+    "difficulty": "easy",
+    "title": "Fizz Buzz",
+    "problem_ref": "fizz-buzz"
+  },
+  {
+    "topic_name": "math",
+    "difficulty": "easy",
+    "title": "Palindrome Number",
+    "problem_ref": "palindrome-number"
+  },
+  {
+    "topic_name": "math",
+    "difficulty": "medium",
+    "title": "Pow(x, n)",
+    "problem_ref": "powx-n"
+  },
+  {
+    "topic_name": "math",
+    "difficulty": "medium",
+    "title": "Spiral Matrix",
+    "problem_ref": "spiral-matrix"
+  },
+  {
+    "topic_name": "math",
+    "difficulty": "hard",
+    "title": "Basic Calculator",
+    "problem_ref": "basic-calculator"
+  },
+  {
+    "topic_name": "math",
+    "difficulty": "hard",
+    "title": "Max Points on a Line",
+    "problem_ref": "max-points-on-a-line"
+  },
+  {
+    "topic_name": "design",
+    "difficulty": "easy",
+    "title": "Design HashSet",
+    "problem_ref": "design-hashset"
+  },
+  {
+    "topic_name": "design",
+    "difficulty": "easy",
+    "title": "Design HashMap",
+    "problem_ref": "design-hashmap"
+  },
+  {
+    "topic_name": "design",
+    "difficulty": "medium",
+    "title": "Design Add and Search Words Data Structure",
+    "problem_ref": "design-add-and-search-words-data-structure"
+  },
+  {
+    "topic_name": "design",
+    "difficulty": "medium",
+    "title": "LRU Cache",
+    "problem_ref": "lru-cache"
+  },
+  {
+    "topic_name": "design",
+    "difficulty": "hard",
+    "title": "LFU Cache",
+    "problem_ref": "lfu-cache"
+  },
+  {
+    "topic_name": "design",
+    "difficulty": "hard",
+    "title": "Design Search Autocomplete System",
+    "problem_ref": "design-search-autocomplete-system"
+  }
+]
