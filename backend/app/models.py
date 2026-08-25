@@ -9,6 +9,7 @@ from sqlalchemy import (
     ForeignKey,
     Integer,
     String,
+    UniqueConstraint,
 )
 from sqlalchemy.orm import relationship
 
@@ -16,7 +17,12 @@ from app.db import Base
 
 
 def utcnow():
-    return datetime.datetime.now(datetime.timezone.utc)
+    # Naive UTC by convention, not tz-aware: a plain DateTime column drops
+    # tzinfo on round-trip under both SQLite and Postgres, so mixing
+    # tz-aware writes with tz-aware comparisons after a read-back raises
+    # TypeError. Every datetime in this app is UTC; naive keeps read and
+    # write values comparable.
+    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 
 
 class User(Base):
@@ -145,3 +151,23 @@ class TestResult(Base):
     weak_topics_after = Column(JSON, nullable=True)
 
     test = relationship("Test", back_populates="result")
+
+
+class ReviewItem(Base):
+    """A problem the user answered incorrectly, on a Leitner-style spaced
+    repetition schedule (app/testgen/spaced_repetition.py) until mastered."""
+
+    __tablename__ = "review_items"
+    __table_args__ = (UniqueConstraint("user_id", "problem_ref", name="uq_review_item_user_problem"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    problem_ref = Column(String, nullable=False)
+    topic_name = Column(String, nullable=False)
+    box = Column(Integer, default=0)
+    mastered = Column(Boolean, default=False)
+    next_review_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, default=utcnow)
+    last_reviewed_at = Column(DateTime, nullable=True)
+
+    user = relationship("User")

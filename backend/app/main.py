@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.db import Base, SessionLocal, engine
-from app.routers import companies, profile, recommendations, tests, users
+from app.routers import companies, profile, recommendations, review, tests, users
 from app.seed import seed_companies
 
 logging.basicConfig(level=logging.INFO)
@@ -24,6 +24,7 @@ app.include_router(profile.router)
 app.include_router(companies.router)
 app.include_router(recommendations.router)
 app.include_router(tests.router)
+app.include_router(review.router)
 
 
 @app.on_event("startup")

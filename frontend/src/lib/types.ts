@@ -83,3 +83,12 @@ export interface TestSubmitResponse {
   next_question: TestQuestion | null;
   result: TestResult | null;
 }
+
+export interface ReviewItem {
+  id: number;
+  problem_ref: string;
+  topic_name: string;
+  box: number;
+  mastered: boolean;
+  next_review_at: string;
+}

@@ -16,19 +16,21 @@ backend/    FastAPI. Layered so the LeetCode dependency stays isolated:
   app/ingestion/   LeetCode GraphQL client, response normalizer, manual-CSV
                    fallback, Redis cache. Routers never call the client or
                    normalizer directly -- only app/ingestion/service.py.
-  app/scoring/     Pure functions: composite score (app/scoring/engine.py)
-                   and the 20-topic taxonomy + mastery bucketing
-                   (app/scoring/topics.py). No DB/network access, fully
-                   unit-tested.
+  app/scoring/     Pure functions: composite score (engine.py), the
+                   20-topic taxonomy + mastery bucketing (topics.py), and
+                   the resume-bullet generator (resume.py). No DB/network
+                   access, fully unit-tested.
   app/recommendation/  Gap analysis (weak topics x company weights), pure
                    function, unit-tested.
-  app/testgen/     Static problem selection (generator.py) and the adaptive
+  app/testgen/     Static problem selection (generator.py), the adaptive
                    difficulty controller (adaptive.py) -- deliberately split
                    into its own swappable module per the spec, in case a
                    fuller IRT/ELO model replaces the bounded step-adjustment
-                   later.
-  app/profile_service.py / app/test_service.py  Orchestrate ingestion+DB+
-                   scoring and the test lifecycle; routers call only these.
+                   later -- and the spaced-repetition schedule
+                   (spaced_repetition.py), also pure/unit-tested.
+  app/profile_service.py / app/test_service.py / app/review_service.py
+                   Orchestrate ingestion+DB+scoring, the test lifecycle, and
+                   the review-queue persistence; routers call only these.
   app/models.py    SQLAlchemy models matching the schema below.
   app/routers/     Thin FastAPI route handlers.
   alembic/         Migrations (Postgres in production).
@@ -76,6 +78,24 @@ pre-generated list submitted in bulk. The difficulty step-adjustment lives in
 correct+slow -> hold, incorrect -> easier), separate from topic/problem
 selection in `generator.py`, so a more rigorous model can replace just the
 adjustment logic later.
+
+## Resume bullets and the review queue
+
+`GET /api/profile/:userId/resume-bullets` turns the latest snapshot + score
+into up to 3 template-generated lines (volume/difficulty, contest rating,
+strong topics, overall readiness) -- deterministic, not LLM-based, so it
+works with zero API keys configured.
+
+Every question answered incorrectly on a mock test is automatically
+enqueued into that user's spaced-repetition queue
+(`app/review_service.py`, hooked into `test_service.submit_answer`). It's a
+Leitner-style schedule: `app/testgen/spaced_repetition.py` holds five boxes
+at 1/3/7/14/30-day intervals -- a correct review advances a box, an
+incorrect one resets to box 0, and falling off the last box marks it
+mastered. `GET /api/review/:userId/queue` returns only items currently due;
+`POST /api/review/:itemId/submit` grades one and reschedules it. The
+frontend's `/review` page is a simple due-list with solved/still-stuck
+buttons, mirroring the mock-test UI.
 
 ## Getting started
 
@@ -170,15 +190,26 @@ user row.
   have a prebuilt wheel yet. This is a local dev environment issue, not a
   code issue -- standard deployment targets (Linux, Python 3.11-3.13) have
   wheels available. SQLite (the dev default) is unaffected either way.
-- **Should-have / stretch features are not built.** Resume-bullet generator,
-  spaced repetition, AI mock-interview mode, peer leaderboard, and GitHub
-  activity signal are out of scope for this pass, per the spec's own
-  build-order guidance (core must be reliable before adaptive/stretch work).
+- **Stretch features are not built.** AI mock-interview mode, peer
+  leaderboard, and GitHub activity signal are out of scope for this pass,
+  per the spec's own build-order guidance (core must be reliable before
+  stretch work). Both should-have items -- the resume-bullet generator
+  (`app/scoring/resume.py`, template-based, no LLM required) and the
+  spaced-repetition review queue (`app/testgen/spaced_repetition.py` +
+  `app/review_service.py`, Leitner-style boxes at 1/3/7/14/30 days) -- are
+  implemented.
 
 ## Database schema
 
 See `backend/app/models.py` for the SQLAlchemy source of truth and
-`backend/alembic/versions/` for the migration. One deviation from the
-spec's starting schema: `tests.num_questions` was added (not in the original
-§7 listing) because the per-question adaptive submit flow needs to know when
-a test is complete without the client re-sending that number on every call.
+`backend/alembic/versions/` for the migrations. Two deviations from the
+spec's starting (§7) schema, both additive:
+
+- `tests.num_questions` -- the per-question adaptive submit flow needs to
+  know when a test is complete without the client re-sending that number on
+  every call.
+- `review_items` table (not in §7 at all) -- backs the spaced-repetition
+  should-have, which the original schema didn't include a table for:
+  `user_id`, `problem_ref`, `topic_name`, `box`, `mastered`,
+  `next_review_at`, `created_at`, `last_reviewed_at`, unique on
+  `(user_id, problem_ref)`.

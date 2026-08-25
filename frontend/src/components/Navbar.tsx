@@ -19,6 +19,9 @@ export default function Navbar() {
         <Link href="/test" className="text-slate-600 hover:text-slate-900">
           Mock Test
         </Link>
+        <Link href="/review" className="text-slate-600 hover:text-slate-900">
+          Review Queue
+        </Link>
         <button
           onClick={() => {
             clearStoredUserId();

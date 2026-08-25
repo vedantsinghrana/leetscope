@@ -7,6 +7,7 @@ import {
   fetchProfile,
   getLatestScore,
   getRecommendations,
+  getResumeBullets,
   getScoreHistory,
   getTopics,
   getUser,
@@ -20,6 +21,7 @@ import ScoreBreakdown from "@/components/ScoreBreakdown";
 import TopicMasteryBars from "@/components/TopicMasteryBars";
 import HistoryChart from "@/components/HistoryChart";
 import GapAnalysis from "@/components/GapAnalysis";
+import ResumeBullets from "@/components/ResumeBullets";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -36,16 +38,19 @@ export default function DashboardPage() {
   const [needsManualImport, setNeedsManualImport] = useState(false);
   const [csvText, setCsvText] = useState("");
   const [loading, setLoading] = useState(false);
+  const [resumeBullets, setResumeBullets] = useState<string[]>([]);
 
   const loadDashboardData = useCallback(async (uid: number) => {
-    const [scoreResult, historyResult, topicsResult] = await Promise.allSettled([
+    const [scoreResult, historyResult, topicsResult, bulletsResult] = await Promise.allSettled([
       getLatestScore(uid),
       getScoreHistory(uid),
       getTopics(uid),
+      getResumeBullets(uid),
     ]);
     if (scoreResult.status === "fulfilled") setScore(scoreResult.value);
     if (historyResult.status === "fulfilled") setHistory(historyResult.value);
     if (topicsResult.status === "fulfilled") setTopics(topicsResult.value);
+    if (bulletsResult.status === "fulfilled") setResumeBullets(bulletsResult.value.bullets);
   }, []);
 
   useEffect(() => {
@@ -191,6 +196,7 @@ export default function DashboardPage() {
             <TopicMasteryBars topics={topics} />
             {targetCompany && gaps && <GapAnalysis company={targetCompany} gaps={gaps} />}
             <HistoryChart history={history} />
+            <ResumeBullets bullets={resumeBullets} />
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">

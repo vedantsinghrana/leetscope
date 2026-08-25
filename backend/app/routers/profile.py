@@ -11,6 +11,7 @@ from app.profile_service import (
     import_manual,
 )
 from app.rate_limit import check_and_set_cooldown
+from app.scoring.resume import generate_resume_bullets
 from app.scoring.topics import mastery_bucket
 
 router = APIRouter(prefix="/api/profile", tags=["profile"])
@@ -104,3 +105,35 @@ def get_topics(user_id: int, db: Session = Depends(get_db)):
         )
         for row in rows
     ]
+
+
+@router.get("/{user_id}/resume-bullets", response_model=schemas.ResumeBulletsResponse)
+def get_resume_bullets(user_id: int, db: Session = Depends(get_db)):
+    last_snapshot = (
+        db.query(models.ProfileSnapshot)
+        .filter(models.ProfileSnapshot.user_id == user_id)
+        .order_by(models.ProfileSnapshot.fetched_at.desc())
+        .first()
+    )
+    if last_snapshot is None:
+        raise HTTPException(status_code=404, detail="No profile snapshot yet for this user")
+
+    latest_score = (
+        db.query(models.Score)
+        .filter(models.Score.user_id == user_id)
+        .order_by(models.Score.computed_at.desc())
+        .first()
+    )
+    topic_rows = db.query(models.TopicStat).filter(models.TopicStat.snapshot_id == last_snapshot.id).all()
+    topic_mastery = {row.topic_name: row.mastery_score for row in topic_rows}
+
+    bullets = generate_resume_bullets(
+        easy_solved=last_snapshot.easy_solved,
+        medium_solved=last_snapshot.medium_solved,
+        hard_solved=last_snapshot.hard_solved,
+        acceptance_rate=last_snapshot.acceptance_rate,
+        contest_rating=last_snapshot.contest_rating,
+        composite_score=latest_score.composite_score if latest_score else 0.0,
+        topic_mastery=topic_mastery,
+    )
+    return schemas.ResumeBulletsResponse(bullets=bullets)

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from app import models
+from app import models, review_service
 from app.profile_service import load_company_weights
 from app.scoring.topics import CORE_TOPICS
 from app.testgen.adaptive import AdaptiveState, DIFFICULTY_LEVELS, next_difficulty
@@ -155,6 +155,9 @@ def submit_answer(
     question.correct = correct
     question.time_taken_sec = time_taken_sec
     db.commit()
+
+    if not correct:
+        review_service.enqueue_wrong_problem(db, test.user_id, question.problem_ref, question.topic_name)
 
     answered = (
         db.query(models.TestQuestion)

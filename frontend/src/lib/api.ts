@@ -2,6 +2,7 @@ import {
   Company,
   GapItem,
   ProfileSnapshot,
+  ReviewItem,
   ScoreBreakdown,
   TestGenerateResponse,
   TestResult,
@@ -114,4 +115,19 @@ export function submitAnswer(
 
 export function getTestResults(testId: number) {
   return request<TestResult>(`/api/tests/${testId}/results`);
+}
+
+export function getResumeBullets(userId: number) {
+  return request<{ bullets: string[] }>(`/api/profile/${userId}/resume-bullets`);
+}
+
+export function getReviewQueue(userId: number) {
+  return request<ReviewItem[]>(`/api/review/${userId}/queue`);
+}
+
+export function submitReview(itemId: number, correct: boolean) {
+  return request<ReviewItem>(`/api/review/${itemId}/submit`, {
+    method: "POST",
+    body: JSON.stringify({ correct }),
+  });
 }

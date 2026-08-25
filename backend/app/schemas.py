@@ -42,6 +42,10 @@ class ScoreBreakdownResponse(BaseModel):
     computed_at: datetime.datetime
 
 
+class ResumeBulletsResponse(BaseModel):
+    bullets: list[str]
+
+
 class TopicStatResponse(BaseModel):
     topic_name: str
     solved_count: int
@@ -110,3 +114,18 @@ class TestSubmitResponse(BaseModel):
     num_questions: int
     next_question: TestQuestionResponse | None = None
     result: TestResultResponse | None = None
+
+
+class ReviewItemResponse(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: int
+    problem_ref: str
+    topic_name: str
+    box: int
+    mastered: bool
+    next_review_at: datetime.datetime
+
+
+class ReviewSubmitRequest(BaseModel):
+    correct: bool
